@@ -24,7 +24,7 @@ public class BootService extends Service implements IReporter {
     private static final String CHANNEL_ID = "dfroot_boot";
     private static final int NOTIF_ID = 0x0df0;
     private static final int SETTLE_MS = 15000;
-    private static final int MAX_ATTEMPTS = 3;
+    private static final int MAX_ATTEMPTS = 1;
     private static final int RETRY_MS = 15000;
     private static volatile boolean sRunning = false;
 

@@ -23,7 +23,16 @@ public class BootReceiver extends BroadcastReceiver implements IReporter {
             Log.i(TAG, "boot: already hooked, skipping");
             return;
         }
-        Log.i(TAG, "boot: " + intent.getAction());
+        String action = intent.getAction();
+        if (!"android.intent.action.BOOT_COMPLETED".equals(action)) {
+            Log.i(TAG, "boot: ignoring " + action);
+            return;
+        }
+        if (new File("/dev/df").exists()) {
+            Log.i(TAG, "boot: already hooked, skipping");
+            return;
+        }
+        Log.i(TAG, "boot: " + action);
         try {
             // Use a foreground service so the process is not killed by LMK during boot
             Intent svc = new Intent(context, BootService.class);
